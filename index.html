@@ -43,34 +43,34 @@
 <body>
     <header>
         <nav id="navbar">
-            <a href="#home" id="nav_logo" aria-label="KevDev">
+            <a href="#home" id="nav_logo" data-cursor="block" aria-label="KevDev">
                 <i class="fa-solid fa-code"> KevDev</i>
             </a>
 
             <ul id="nav_list">
                 <li class="nav-item active">
-                    <a href="#home" data-i18n="nav_home">Início</a>
+                    <a href="#home" data-cursor="block" data-i18n="nav_home">Início</a>
                 </li>
                 <li class="nav-item">
-                    <a href="#projects" data-i18n="nav_projects">Projetos</a>
+                    <a href="#projects" data-cursor="block" data-i18n="nav_projects">Projetos</a>
                 </li>
                 <li class="nav-item">
-                    <a href="#aboutme" data-i18n="nav_about">Sobre mim</a>
+                    <a href="#aboutme" data-cursor="block" data-i18n="nav_about">Sobre mim</a>
                 </li>
             </ul>
 
             <div id="nav_tools">
-                <button class="tool-btn" id="lang_btn" type="button" aria-label="Idioma: português. Mudar para inglês" title="Idioma: português (clique para English)">PT</button>
-                <button class="tool-btn" id="theme_btn" type="button" aria-label="Alternar modo escuro" title="Modo escuro">
+                <button class="tool-btn" id="lang_btn" data-cursor="block" type="button" aria-label="Idioma: português. Mudar para inglês" title="Idioma: português (clique para English)">PT</button>
+                <button class="tool-btn" id="theme_btn" data-cursor="block" type="button" aria-label="Alternar modo escuro" title="Modo escuro">
                     <i class="fa-solid fa-moon"></i>
                 </button>
-                <button id="mobile_btn" type="button" aria-label="Menu">
+                <button id="mobile_btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile_menu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </nav>
 
-        <div id="mobile_menu">
+        <div id="mobile_menu" aria-hidden="true">
             <ul id="mobile_nav_list">
                 <li class="nav-item">
                     <a href="#home" data-i18n="nav_home">Início</a>
@@ -83,6 +83,7 @@
                 </li>
             </ul>
         </div>
+        <div id="menu_backdrop" hidden></div>
     </header>
 
     <main id="content">
@@ -93,10 +94,15 @@
             </div>
 
             <div id="cta" class="reveal reveal-right">
-                <h1 class="title">
-                    <span data-i18n="hero_hello">Olá! Meu nome é</span>
-                    <span class="name">Keven Silva!</span>
+                <h1 class="title" id="hero_title">
+                    <span class="hello" data-type data-i18n="hero_hello">Olá! Meu nome é</span>
+                    <span class="name"><span data-type>Keven Silva</span></span>
                 </h1>
+
+                <p class="role" id="hero_role">
+                    <span data-type data-i18n="hero_role">FullStack Developer · RPA com Python</span>
+                    <code data-type>&lt;PMO /&gt;</code>
+                </p>
 
                 <p class="description">
                     <span data-i18n-html="hero_p1">Sou desenvolvedor <b>FullStack</b> com foco em <b>RPA com Python</b> e também atuo em <b>PMO e Gestão de Produto</b>. Transformo processos manuais em automações e sistemas, da descoberta do problema à entrega.</span>
@@ -105,7 +111,7 @@
                 </p>
 
                 <div id="cta_buttons">
-                    <a href="mailto:keven_alves@hotmail.com" class="contact-button">
+                    <a href="mailto:keven_alves@hotmail.com" class="contact-button" data-cursor="block">
                         <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
                         <span class="contact-text">keven_alves@hotmail.com</span>
                         <button type="button" class="copy-btn" data-copy="keven_alves@hotmail.com" aria-label="Copiar e-mail" title="Copiar e-mail">
@@ -115,13 +121,13 @@
                 </div>
 
                 <div class="social-media-buttons">
-                    <a href="https://www.linkedin.com/in/silvakeven/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/silvakeven/" target="_blank" rel="noopener" data-cursor="block" aria-label="LinkedIn">
                         <i class="fa-brands fa-linkedin"></i>
                     </a>
-                    <a href="https://github.com/KevDevvs" target="_blank" rel="noopener" aria-label="GitHub">
+                    <a href="https://github.com/KevDevvs" target="_blank" rel="noopener" data-cursor="block" aria-label="GitHub">
                         <i class="fa-brands fa-github"></i>
                     </a>
-                    <a href="https://wa.me/5511954217969" target="_blank" rel="noopener" aria-label="WhatsApp">
+                    <a href="https://wa.me/5511954217969" target="_blank" rel="noopener" data-cursor="block" aria-label="WhatsApp">
                         <i class="fa-brands fa-whatsapp"></i>
                     </a>
                 </div>
@@ -134,15 +140,15 @@
 
             <div id="container" class="reveal reveal-left">
                 <div class="tab-buttons" role="tablist">
-                    <button class="tab-btn active" type="button" role="tab" content-id="automacoes">
+                    <button data-cursor="block" class="tab-btn active" type="button" role="tab" content-id="automacoes">
                         <i class="fa-solid fa-robot"></i>
                         <span data-i18n="tab_automations">Automações</span>
                     </button>
-                    <button class="tab-btn" type="button" role="tab" content-id="sistemas">
+                    <button data-cursor="block" class="tab-btn" type="button" role="tab" content-id="sistemas">
                         <i class="fa-solid fa-window-restore"></i>
                         <span data-i18n="tab_systems">Sistemas e Sites</span>
                     </button>
-                    <button class="tab-btn" type="button" role="tab" content-id="integracoes">
+                    <button data-cursor="block" class="tab-btn" type="button" role="tab" content-id="integracoes">
                         <i class="fa-solid fa-plug"></i>
                         <span data-i18n="tab_integrations">Integrações</span>
                     </button>
@@ -164,10 +170,10 @@
                             </div>
                             <div class="dish-tecs-title" data-i18n="lbl_tech">Tecnologias utilizadas</div>
                             <div class="dish-tecs">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" title="Python">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuredevops/azuredevops-original.svg" alt="Azure DevOps" title="Azure DevOps">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" title="Git">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/python/python-original.svg" alt="Python" title="Python">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/azuredevops/azuredevops-original.svg" alt="Azure DevOps" title="Azure DevOps">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/git/git-original.svg" alt="Git" title="Git">
                             </div>
                             <p class="dish-tecs-text">Python · MySQL · Azure DevOps · Git</p>
                         </article>
@@ -183,10 +189,10 @@
                             </div>
                             <div class="dish-tecs-title" data-i18n="lbl_tech">Tecnologias utilizadas</div>
                             <div class="dish-tecs">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" title="Python">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuredevops/azuredevops-original.svg" alt="Azure DevOps" title="Azure DevOps">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" title="Git">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/python/python-original.svg" alt="Python" title="Python">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/azuredevops/azuredevops-original.svg" alt="Azure DevOps" title="Azure DevOps">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/git/git-original.svg" alt="Git" title="Git">
                             </div>
                             <p class="dish-tecs-text">Python · MySQL · Azure DevOps · Git</p>
                         </article>
@@ -202,10 +208,10 @@
                             </div>
                             <div class="dish-tecs-title" data-i18n="lbl_tech">Tecnologias utilizadas</div>
                             <div class="dish-tecs">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" title="Python">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuredevops/azuredevops-original.svg" alt="Azure DevOps" title="Azure DevOps">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" title="Git">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/python/python-original.svg" alt="Python" title="Python">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/azuredevops/azuredevops-original.svg" alt="Azure DevOps" title="Azure DevOps">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/git/git-original.svg" alt="Git" title="Git">
                             </div>
                             <p class="dish-tecs-text">Python · MySQL · Azure DevOps · Git</p>
                         </article>
@@ -221,10 +227,10 @@
                             </div>
                             <div class="dish-tecs-title" data-i18n="lbl_tech">Tecnologias utilizadas</div>
                             <div class="dish-tecs">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" title="Python">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuredevops/azuredevops-original.svg" alt="Azure DevOps" title="Azure DevOps">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" title="Git">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/python/python-original.svg" alt="Python" title="Python">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/azuredevops/azuredevops-original.svg" alt="Azure DevOps" title="Azure DevOps">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/git/git-original.svg" alt="Git" title="Git">
                             </div>
                             <p class="dish-tecs-text">Python · MySQL · Azure DevOps · Git</p>
                         </article>
@@ -240,8 +246,8 @@
                             </div>
                             <div class="dish-tecs-title" data-i18n="lbl_tech">Tecnologias utilizadas</div>
                             <div class="dish-tecs">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" title="Python">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="SQL" title="SQL">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/python/python-original.svg" alt="Python" title="Python">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/mysql/mysql-original.svg" alt="SQL" title="SQL">
                             </div>
                             <p class="dish-tecs-text">Python · SQL</p>
                         </article>
@@ -261,9 +267,9 @@
                             </div>
                             <div class="dish-tecs-title" data-i18n="lbl_tech">Tecnologias utilizadas</div>
                             <div class="dish-tecs">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP" title="PHP">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" title="Python">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/php/php-original.svg" alt="PHP" title="PHP">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/python/python-original.svg" alt="Python" title="Python">
                             </div>
                             <p class="dish-tecs-text">GLPI · PHP · MySQL · Python (API)</p>
                         </article>
@@ -292,12 +298,12 @@
                             </div>
                             <div class="dish-tecs-title" data-i18n="lbl_tech">Tecnologias utilizadas</div>
                             <div class="dish-tecs">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML" title="HTML">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS" title="CSS">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/html5/html5-original.svg" alt="HTML" title="HTML">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/css3/css3-original.svg" alt="CSS" title="CSS">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript">
                             </div>
                             <p class="dish-tecs-text">HTML · CSS · JavaScript</p>
-                            <a class="dish-link" href="https://github.com/KevDevvs/notion_widgets" target="_blank" rel="noopener">
+                            <a class="dish-link" data-cursor="block" href="https://github.com/KevDevvs/notion_widgets" target="_blank" rel="noopener">
                                 <i class="fa-brands fa-github"></i> <span data-i18n="lbl_repo">Ver no GitHub</span>
                             </a>
                         </article>
@@ -314,13 +320,13 @@
                             </div>
                             <div class="dish-tecs-title" data-i18n="lbl_tech">Tecnologias utilizadas</div>
                             <div class="dish-tecs">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML" title="HTML">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS" title="CSS">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/photoshop/photoshop-original.svg" alt="Photoshop" title="Photoshop">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/html5/html5-original.svg" alt="HTML" title="HTML">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/css3/css3-original.svg" alt="CSS" title="CSS">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/photoshop/photoshop-original.svg" alt="Photoshop" title="Photoshop">
                             </div>
                             <p class="dish-tecs-text">HTML · CSS · JavaScript · Photoshop</p>
-                            <a class="dish-link" href="https://github.com/KevDevvs/portfolio_landing_page_responsive" target="_blank" rel="noopener">
+                            <a class="dish-link" data-cursor="block" href="https://github.com/KevDevvs/portfolio_landing_page_responsive" target="_blank" rel="noopener">
                                 <i class="fa-brands fa-github"></i> <span data-i18n="lbl_repo">Ver no GitHub</span>
                             </a>
                         </article>
@@ -340,9 +346,9 @@
                             </div>
                             <div class="dish-tecs-title" data-i18n="lbl_tech">Tecnologias utilizadas</div>
                             <div class="dish-tecs">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP" title="PHP">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" title="Python">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/php/php-original.svg" alt="PHP" title="PHP">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/python/python-original.svg" alt="Python" title="Python">
                             </div>
                             <p class="dish-tecs-text">GLPI · PHP · MySQL · API REST · Python (testes)</p>
                         </article>
@@ -358,13 +364,13 @@
                             </div>
                             <div class="dish-tecs-title" data-i18n="lbl_tech">Tecnologias utilizadas</div>
                             <div class="dish-tecs">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" title="Python">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/python/python-original.svg" alt="Python" title="Python">
                             </div>
                             <p class="dish-tecs-text">Python · API REST do GLPI · Excel</p>
-                            <a class="dish-link" href="https://github.com/KevDevvs/Data-Input-GLPI" target="_blank" rel="noopener">
+                            <a class="dish-link" data-cursor="block" href="https://github.com/KevDevvs/Data-Input-GLPI" target="_blank" rel="noopener">
                                 <i class="fa-brands fa-github"></i> Data-Input-GLPI
                             </a>
-                            <a class="dish-link" href="https://github.com/KevDevvs/GLPI_projects_input_script" target="_blank" rel="noopener">
+                            <a class="dish-link" data-cursor="block" href="https://github.com/KevDevvs/GLPI_projects_input_script" target="_blank" rel="noopener">
                                 <i class="fa-brands fa-github"></i> GLPI_projects_input_script
                             </a>
                         </article>
@@ -380,8 +386,8 @@
                             </div>
                             <div class="dish-tecs-title" data-i18n="lbl_tech">Tecnologias utilizadas</div>
                             <div class="dish-tecs">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/notion/notion-original.svg" alt="Notion" title="Notion">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/markdown/markdown-original.svg" alt="Markdown" title="Markdown">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/notion/notion-original.svg" alt="Notion" title="Notion">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/markdown/markdown-original.svg" alt="Markdown" title="Markdown">
                             </div>
                             <p class="dish-tecs-text">Claude · Notion · MCP · Markdown</p>
                         </article>
@@ -397,8 +403,8 @@
                             </div>
                             <div class="dish-tecs-title" data-i18n="lbl_tech">Tecnologias utilizadas</div>
                             <div class="dish-tecs">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" title="Python">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/python/python-original.svg" alt="Python" title="Python">
                             </div>
                             <p class="dish-tecs-text">JavaScript · Python</p>
                         </article>
@@ -433,7 +439,7 @@
                         </div>
                     </div>
 
-                    <a href="src/files/keven-silva-cv.pdf" download="Keven-Silva-CV.pdf" class="btn-default" id="cv_button">
+                    <a href="src/files/keven-silva-cv.pdf" download="Keven-Silva-CV.pdf" class="btn-default" id="cv_button" data-cursor="block">
                         <i class="fa-solid fa-file-lines"></i>
                         <span data-i18n="cv_button">Baixar CV</span>
                     </a>
@@ -451,13 +457,13 @@
             </span>
 
             <div class="social-media-buttons">
-                <a href="https://www.linkedin.com/in/silvakeven/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <a href="https://www.linkedin.com/in/silvakeven/" target="_blank" rel="noopener" data-cursor="block" aria-label="LinkedIn">
                     <i class="fa-brands fa-linkedin"></i>
                 </a>
-                <a href="https://github.com/KevDevvs" target="_blank" rel="noopener" aria-label="GitHub">
+                <a href="https://github.com/KevDevvs" target="_blank" rel="noopener" data-cursor="block" aria-label="GitHub">
                     <i class="fa-brands fa-github"></i>
                 </a>
-                <a href="https://wa.me/5511954217969" target="_blank" rel="noopener" aria-label="WhatsApp">
+                <a href="https://wa.me/5511954217969" target="_blank" rel="noopener" data-cursor="block" aria-label="WhatsApp">
                     <i class="fa-brands fa-whatsapp"></i>
                 </a>
             </div>
@@ -466,5 +472,6 @@
 
     <script src="src/javascript/i18n.js"></script>
     <script src="src/javascript/script.js"></script>
+    <script type="module" src="src/javascript/cursor.js"></script>
 </body>
 </html>

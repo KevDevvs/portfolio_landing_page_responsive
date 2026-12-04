@@ -22,21 +22,54 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 0px;
     border: none;
     color: var(--color-primary-3);
     background-color: var(--color-primary-1);
     border-radius: 8px 8px 0px 0px;
-    padding: 10px 8px;
+    padding: 12px 8px;
+    min-height: 52px;
     cursor: pointer;
-    transition: background-color .3s ease;
+    transition: background-color .3s ease, gap .35s ease;
     font-weight: 550;
     font-size: 1.2rem;
 }
 
 .tab-btn i {
     color: var(--color-primary-2);
-    font-size: 1rem;
+    font-size: 1.3rem;
+}
+
+/* Aba só com o ícone; o nome aparece na aba ativa e ao passar o mouse.
+   O nome continua no código, então leitores de tela sempre o leem. */
+.tab-btn span {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width .35s ease, opacity .25s ease;
+}
+
+.tab-btn.active,
+.tab-btn:focus-visible {
+    gap: 10px;
+}
+
+.tab-btn.active span,
+.tab-btn:focus-visible span {
+    max-width: 16em;
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .tab-btn:hover {
+        gap: 10px;
+    }
+
+    .tab-btn:hover span {
+        max-width: 16em;
+        opacity: 1;
+    }
 }
 
 .tab-btn.active {
@@ -182,6 +215,59 @@
     font-size: 0.9rem;
 }
 
+/* "Ler mais": solução e tecnologias ficam recolhidas até o clique */
+.dish.collapsible:not(.open) .dish-extra {
+    display: none;
+}
+
+.dish.open .dish-extra {
+    animation: extra-in .3s ease;
+}
+
+@keyframes extra-in {
+    from { opacity: 0; transform: translateY(-6px); }
+}
+
+.read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 14px;
+    background-color: var(--color-primary-1);
+    color: var(--color-primary-2);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.read-more:hover {
+    background-color: var(--color-primary-5);
+    color: var(--color-primary-3);
+}
+
+.read-more i {
+    font-size: 0.75rem;
+    transition: transform .25s ease;
+}
+
+.read-more[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tab-btn,
+    .tab-btn span,
+    .read-more i {
+        transition: none;
+    }
+
+    .dish.open .dish-extra {
+        animation: none;
+    }
+}
+
 .dish-link {
     display: inline-flex;
     align-items: center;
@@ -222,9 +308,12 @@
 
     .tab-btn {
         flex-direction: column;
-        gap: 4px;
         font-size: 0.85rem;
         padding: 10px 4px;
+    }
+
+    .tab-btn.active {
+        gap: 4px;
     }
 
     .dishes.show {

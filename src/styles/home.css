@@ -19,14 +19,66 @@
     font-size: 4rem;
     color: var(--color-primary-3);
     line-height: 1.2;
+    text-wrap: balance; /* evita uma palavra sozinha na linha (ex.: o "é" no celular) */
 }
 
-#cta .title span {
+#cta .title > span:not(.caret) {
     display: block;
 }
 
 #cta .title .name {
     color: var(--color-primary-2);
+}
+
+/* Nome com o degradê do site */
+#cta .title .name > span {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--grad-1), var(--grad-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 4px; /* o itálico/negrito não corta a última letra */
+}
+
+/* Segunda linha: cargo, com a parte final em estilo de código */
+#cta .role {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-primary-3);
+    margin-top: -12px;
+}
+
+#cta .role code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.9em;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--color-primary-2);
+    background-color: var(--color-primary-6);
+    padding: 2px 8px;
+    border-radius: 6px;
+    box-shadow: 0px 0px 6px var(--shadow);
+    white-space: nowrap;
+}
+
+#cta .role code:empty {
+    display: none;
+}
+
+/* Cursor piscando da digitação */
+.caret {
+    display: inline-block;
+    width: 3px;
+    height: 0.9em;
+    margin-left: 4px;
+    vertical-align: -0.08em;
+    border-radius: 2px;
+    background-color: var(--color-primary-2);
+    animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+    50% { opacity: 0; }
 }
 
 #cta .description {
@@ -165,6 +217,10 @@
 
     #cta .description {
         font-size: 1.05rem;
+    }
+
+    #cta .role {
+        font-size: 1.1rem;
     }
 
     .contact-button {

@@ -19,6 +19,8 @@
     --color-cover-1: #00008B;
     --color-cover-2: #447EF2;
     --shadow: rgba(0, 0, 0, 0.1);
+    --grad-1: #00008B;            /* degradê do nome no Início */
+    --grad-2: #447EF2;
     color-scheme: light;
 }
 
@@ -36,6 +38,8 @@
     --color-cover-1: #1B2A6B;
     --color-cover-2: #3A63C9;
     --shadow: rgba(0, 0, 0, 0.45);
+    --grad-1: #B4C8FF;
+    --grad-2: #5B8CF5;
     color-scheme: dark;
 }
 
@@ -137,6 +141,20 @@ section {
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Troca de tema: o círculo que abre do botão é animado no script.
+   Durante a troca, as transições de cor ficam desligadas para não "piscar" duas vezes. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+    transition: none !important;
 }
 
 :focus-visible {

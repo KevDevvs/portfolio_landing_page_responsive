@@ -1,0 +1,57 @@
+/* Setinha no fim da tela com o nome da próxima seção (aparece depois de 10 s sem rolar).
+   Lógica em src/javascript/modules/scroll-hint.js. */
+.scroll-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 18px 6px;
+    border-radius: 999px;
+    background-color: var(--color-primary-6);
+    color: var(--color-primary-2);
+    box-shadow: 0px 0px 12px 4px var(--shadow);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 12px);
+    transition: opacity .4s ease, transform .4s ease, visibility 0s linear .4s;
+}
+
+.scroll-hint.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0px);
+    transition: opacity .4s ease, transform .4s ease;
+}
+
+.scroll-hint:hover {
+    background-color: var(--color-primary-5);
+    color: var(--color-primary-3);
+}
+
+.scroll-hint i {
+    animation: hint-bounce 1.4s ease-in-out infinite;
+}
+
+@keyframes hint-bounce {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(5px); }
+}
+
+/* "Reduzir movimento": aparece só com o esmaecer, sem o pulinho em loop. */
+@media (prefers-reduced-motion: reduce) {
+    .scroll-hint,
+    .scroll-hint.show {
+        transform: translate(-50%, 0px);
+    }
+
+    .scroll-hint i {
+        animation: none;
+    }
+}

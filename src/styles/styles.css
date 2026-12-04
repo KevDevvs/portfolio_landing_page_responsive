@@ -4,6 +4,7 @@
 @import url('projects.css');
 @import url('aboutme.css');
 @import url('footer.css');
+@import url('scroll-hint.css');
 
 :root {
     --color-primary-1: #F2F2F2;   /* fundo da página */

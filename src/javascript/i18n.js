@@ -7,8 +7,7 @@ window.KEVDEV_I18N = {
         nav_about: 'About me',
 
         hero_hello: 'Hi! My name is',
-        hero_role: 'FullStack Developer · RPA with Python',
-        hero_p1: 'I am a <b>FullStack</b> developer focused on <b>RPA with Python</b>, and I also work in <b>PMO and Product Management</b>. I turn manual processes into automations and systems, from problem discovery to delivery.',
+        hero_p1: 'I work as a <code class="code-chip" data-cursor="block">Fullstack developer</code>, turning manual processes into automations and systems. I also work with <span class="flow" data-cursor="block"><span class="flow-node">PMO</span><span class="flow-e"> and </span><span class="flow-arrow" aria-hidden="true"></span><span class="flow-node">product management</span></span>, from problem discovery and mapping to solution delivery.',
         hero_p2: 'Here you will find the latest projects I have worked on and a bit about me. Welcome!',
 
         projects_title: 'Projects',
@@ -25,6 +24,10 @@ window.KEVDEV_I18N = {
         here: 'You are here!',
         read_more: 'Read more',
         read_less: 'Read less',
+        copy_email: 'Copy email',
+        light_mode: 'Light mode',
+        dark_mode: 'Dark mode',
+        hint_next: 'Next section',
 
         c1_title: 'Document Compliance Check',
         c1_p: 'During onboarding, the team manually checked whether each candidate had submitted every required document.',

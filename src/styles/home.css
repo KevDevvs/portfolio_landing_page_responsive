@@ -37,32 +37,133 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    padding-right: 4px; /* o itálico/negrito não corta a última letra */
+    padding: 0px 6px 0px 2px; /* a última letra não fica cortada */
+    border-radius: 12px;      /* forma do cursor ao envolver o nome */
 }
 
-/* Segunda linha: cargo, com a parte final em estilo de código */
-#cta .role {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--color-primary-3);
-    margin-top: -12px;
-}
-
-#cta .role code {
+/* "Fullstack developer" como trecho de código (tema de editor, igual no claro e no escuro):
+   <Fullstack developer />  — os sinais < /> vêm do CSS e não são lidos por leitores de tela. */
+#cta .code-chip {
     font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
-    font-size: 0.9em;
-    font-style: italic;
+    font-size: 0.88em;
+    font-style: normal;
     font-weight: 500;
-    color: var(--color-primary-2);
-    background-color: var(--color-primary-6);
-    padding: 2px 8px;
+    color: #4EC9B0;
+    background-color: #1E1E1E;
+    border: 1px solid #333842;
     border-radius: 6px;
-    box-shadow: 0px 0px 6px var(--shadow);
+    padding: 2px 9px;
     white-space: nowrap;
 }
 
-#cta .role code:empty {
-    display: none;
+#cta .code-chip::before {
+    content: "<";
+    content: "<" / "";
+    color: #808080;
+}
+
+#cta .code-chip::after {
+    content: " />";
+    content: " />" / "";
+    color: #808080;
+}
+
+/* "PMO e gestão de produto": texto normal que vira fluxograma ao passar o mouse.
+   PMO vira o bloco de início (arredondado), o "e" dá lugar a uma seta e
+   gestão de produto vira o bloco de processo. */
+#cta .flow {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: baseline;
+    border-radius: 8px;      /* forma do cursor ao envolver o trecho */
+    white-space: nowrap;
+}
+
+#cta .flow-node {
+    border: 2px solid transparent;
+    border-radius: 6px;
+    padding: 0px;
+    line-height: 1.5;
+    transition: padding .3s ease, border-color .3s ease, background-color .3s ease, color .3s ease, box-shadow .3s ease;
+}
+
+#cta .flow-e {
+    display: inline-block;
+    max-width: 2.5em;
+    overflow: hidden;
+    white-space: pre;
+    transition: max-width .25s ease, opacity .2s ease;
+}
+
+#cta .flow-arrow {
+    position: relative;
+    display: inline-block;
+    width: 0px;
+    height: 2px;
+    margin: 0px;
+    background-color: var(--color-primary-2);
+    opacity: 0;
+    transition: width .3s ease .1s, margin .3s ease .1s, opacity .2s ease .1s;
+}
+
+#cta .flow-arrow::after {
+    content: "";
+    position: absolute;
+    right: -7px;
+    top: -4px;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid var(--color-primary-2);
+}
+
+/* Estado "fluxograma": no hover (mouse) ou, no celular, assim que a digitação termina. */
+@media (hover: hover) {
+    #cta .flow:hover .flow-node {
+        padding: 0px 10px;
+        color: var(--color-primary-2);
+        border-color: var(--color-primary-2);
+        background-color: var(--color-primary-6);
+        box-shadow: 0px 2px 8px var(--shadow);
+    }
+
+    #cta .flow:hover .flow-node:first-child {
+        border-radius: 999px;
+    }
+
+    #cta .flow:hover .flow-e {
+        max-width: 0;
+        opacity: 0;
+    }
+
+    #cta .flow:hover .flow-arrow {
+        width: 26px;
+        margin: 0px 9px 0px 3px;
+        opacity: 1;
+    }
+}
+
+@media (hover: none) {
+    #cta:not(.typing) .flow .flow-node {
+        padding: 0px 10px;
+        color: var(--color-primary-2);
+        border-color: var(--color-primary-2);
+        background-color: var(--color-primary-6);
+    }
+
+    #cta:not(.typing) .flow .flow-node:first-child {
+        border-radius: 999px;
+    }
+
+    #cta:not(.typing) .flow .flow-e {
+        max-width: 0;
+        opacity: 0;
+    }
+
+    #cta:not(.typing) .flow .flow-arrow {
+        width: 26px;
+        margin: 0px 9px 0px 3px;
+        opacity: 1;
+    }
 }
 
 /* Cursor piscando da digitação */
@@ -79,6 +180,10 @@
 
 @keyframes caret-blink {
     50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .caret { animation: none; }
 }
 
 #cta .description {
@@ -219,8 +324,8 @@
         font-size: 1.05rem;
     }
 
-    #cta .role {
-        font-size: 1.1rem;
+    #cta .flow {
+        white-space: normal;
     }
 
     .contact-button {

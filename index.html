@@ -89,23 +89,18 @@
     <main id="content">
         <section id="home">
             <div id="banner">
-                <img src="src/images/young-mystic.webp" alt="Ilustração de um personagem dançando" width="900" height="900">
+                <img src="src/images/young-mystic.webp" alt="Ilustração de um personagem" width="900" height="900" data-cursor="block" data-cursor-style="radius: 32px">
                 <div class="shape"></div>
             </div>
 
             <div id="cta" class="reveal reveal-right">
                 <h1 class="title" id="hero_title">
                     <span class="hello" data-type data-i18n="hero_hello">Olá! Meu nome é</span>
-                    <span class="name"><span data-type>Keven Silva</span></span>
+                    <span class="name"><span data-type data-cursor="block">Keven Silva</span></span>
                 </h1>
 
-                <p class="role" id="hero_role">
-                    <span data-type data-i18n="hero_role">FullStack Developer · RPA com Python</span>
-                    <code data-type>&lt;PMO /&gt;</code>
-                </p>
-
                 <p class="description">
-                    <span data-i18n-html="hero_p1">Sou desenvolvedor <b>FullStack</b> com foco em <b>RPA com Python</b> e também atuo em <b>PMO e Gestão de Produto</b>. Transformo processos manuais em automações e sistemas, da descoberta do problema à entrega.</span>
+                    <span data-i18n-html="hero_p1">Atuo como <code class="code-chip" data-cursor="block">Fullstack developer</code>, transformando processos manuais em automações e sistemas. Também com <span class="flow" data-cursor="block"><span class="flow-node">PMO</span><span class="flow-e"> e </span><span class="flow-arrow" aria-hidden="true"></span><span class="flow-node">gestão de produto</span></span>, da descoberta do problema e mapeamento à entrega da solução.</span>
                     <br><br>
                     <span data-i18n="hero_p2">Aqui você encontra os últimos projetos em que trabalhei e um pouco sobre mim. Seja bem-vindo!</span>
                 </p>
@@ -448,6 +443,11 @@
         </section>
     </main>
 
+    <a id="scroll_hint" class="scroll-hint" href="#projects" aria-hidden="true" tabindex="-1">
+        <span class="scroll-hint-label"></span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </a>
+
     <footer>
         <svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20L40,28.3C80,37,160,53,240,50C320,47,400,23,480,25C560,27,640,53,720,55C800,57,880,33,960,31.7C1040,30,1120,50,1200,53.3C1280,57,1360,43,1440,35C1520,27,1600,23,1680,33.3C1760,43,1840,67,1920,71.7C2000,77,2080,63,2160,53.3C2240,43,2320,37,2400,33.3C2480,30,2560,30,2640,28.3C2720,27,2800,23,2880,28.3C2960,33,3040,47,3120,58.3C3200,70,3280,80,3360,83.3C3440,87,3520,83,3600,73.3C3680,63,3760,47,3840,45C3920,43,4000,57,4080,51.7C4160,47,4240,23,4320,26.7C4400,30,4480,60,4560,71.7C4640,83,4720,77,4800,68.3C4880,60,4960,50,5040,53.3C5120,57,5200,73,5280,68.3C5360,63,5440,37,5520,33.3C5600,30,5680,50,5720,60L5760,70L5760,100L5720,100C5680,100,5600,100,5520,100C5440,100,5360,100,5280,100C5200,100,5120,100,5040,100C4960,100,4880,100,4800,100C4720,100,4640,100,4560,100C4480,100,4400,100,4320,100C4240,100,4160,100,4080,100C4000,100,3920,100,3840,100C3760,100,3680,100,3600,100C3520,100,3440,100,3360,100C3280,100,3200,100,3120,100C3040,100,2960,100,2880,100C2800,100,2720,100,2640,100C2560,100,2480,100,2400,100C2320,100,2240,100,2160,100C2080,100,2000,100,1920,100C1840,100,1760,100,1680,100C1600,100,1520,100,1440,100C1360,100,1280,100,1200,100C1120,100,1040,100,960,100C880,100,800,100,720,100C640,100,560,100,480,100C400,100,320,100,240,100C160,100,80,100,40,100L0,100Z"></path></svg>
 
@@ -470,8 +470,19 @@
         </div>
     </footer>
 
+    <!-- Módulos (scripts comuns, para abrir também direto do disco). Ordem importa: núcleo, módulos, partida. -->
     <script src="src/javascript/i18n.js"></script>
-    <script src="src/javascript/script.js"></script>
-    <script type="module" src="src/javascript/cursor.js"></script>
+    <script src="src/javascript/core.js"></script>
+    <script src="src/javascript/modules/menu.js"></script>
+    <script src="src/javascript/modules/nav.js"></script>
+    <script src="src/javascript/modules/tabs.js"></script>
+    <script src="src/javascript/modules/read-more.js"></script>
+    <script src="src/javascript/modules/contact.js"></script>
+    <script src="src/javascript/modules/theme.js"></script>
+    <script src="src/javascript/modules/typer.js"></script>
+    <script src="src/javascript/modules/lang.js"></script>
+    <script src="src/javascript/modules/scroll-hint.js"></script>
+    <script src="src/javascript/modules/cursor.js"></script>
+    <script src="src/javascript/main.js"></script>
 </body>
 </html>

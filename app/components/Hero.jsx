@@ -6,15 +6,15 @@ import { EmailButton, SocialLinks } from './ContactLinks.jsx';
 import { Character } from './Character.jsx';
 import { TechGrid } from './TechOrbit.jsx';
 
-const NAME = 'Keven Silva';
+const NAME = 'Keven Silva.';
 
 // "Fullstack developer" como trecho de código: <Fullstack developer /> (os sinais vêm do CSS).
 function Code({ children }) {
     return <code className="code-chip neon-chip" data-cursor="block">{children}</code>;
 }
 
-// "PMO e gestão de produto": texto normal que vira fluxograma ao passar o mouse
-// (no celular, assim que a digitação termina).
+// "PMO e gestão de produto": um bloco só que, ao passar o mouse, se divide em dois blocos de
+// fluxograma ligados por uma seta (no celular, assim que a digitação termina).
 function Flow({ a, e, b }) {
     return (
         <span className="flow" data-cursor="block">

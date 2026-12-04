@@ -21,8 +21,6 @@ export const strings = {
     copy_email: { pt: 'Copiar e-mail', en: 'Copy email' },
     copied: { pt: 'E-mail copiado', en: 'Email copied' },
     character_alt: { pt: 'Ilustração de um personagem flutuando', en: 'Illustration of a floating character' },
-    lamp_on: { pt: 'Acender a lâmpada (modo escuro)', en: 'Turn on the light bulb (dark mode)' },
-    lamp_off: { pt: 'Apagar a lâmpada (modo claro)', en: 'Turn off the light bulb (light mode)' },
     techs_title: { pt: 'Tecnologias que uso', en: 'Technologies I use' },
     techs_orbit: { pt: 'Tecnologias que uso (passe o mouse em um ícone)', en: 'Technologies I use (hover an icon)' },
     techs_tap: { pt: 'Toque em um ícone para ver onde uso.', en: 'Tap an icon to see where I use it.' },

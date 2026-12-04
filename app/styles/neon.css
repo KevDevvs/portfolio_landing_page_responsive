@@ -21,7 +21,29 @@
     box-shadow: 0px 0px 10px rgba(78, 201, 176, 0.3), inset 0px 0px 6px rgba(78, 201, 176, 0.15);
 }
 
-/* Bordas do fluxograma acendem no hover (e as etapas na janela do projeto) */
+@media (hover: hover) {
+    [data-theme="dark"] #cta .flow:hover {
+        box-shadow: none;
+    }
+}
+
+@media (hover: none) {
+    [data-theme="dark"] #cta:not(.typing) .flow {
+        box-shadow: none;
+    }
+
+    [data-theme="dark"] #cta:not(.typing) .flow .flow-node {
+        box-shadow: 0px 0px 10px rgba(91, 140, 245, 0.45), inset 0px 0px 6px rgba(91, 140, 245, 0.15);
+    }
+}
+
+[data-theme="dark"] #cta .flow-arrow {
+    box-shadow: 0px 0px 8px rgba(91, 140, 245, 0.7);
+}
+
+/* Bordas do fluxograma acendem: o bloco único, os dois blocos no hover e as etapas na janela
+   do projeto. A seta também brilha. */
+[data-theme="dark"] #cta .flow,
 [data-theme="dark"] .flow-step,
 [data-theme="dark"] #cta .flow:hover .flow-node {
     box-shadow: 0px 0px 10px rgba(91, 140, 245, 0.45), inset 0px 0px 6px rgba(91, 140, 245, 0.15);

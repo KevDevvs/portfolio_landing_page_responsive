@@ -1,6 +1,8 @@
-/* Personagem do Início: flutuando, lâmpada sobre a cabeça (acende no modo escuro) e
-   tecnologias em órbita. As animações usam translate/rotate/scale (propriedades próprias)
-   para não brigar com o transform que o cursor do iPad aplica nos blocos. */
+/* Personagem do Início: flutuando, com as tecnologias em órbita à volta dele.
+   A órbita é uma elipse inclinada: os ícones passam por trás do personagem (menores e mais
+   apagados) e pela frente. A posição de cada ícone vem do TechOrbit.jsx, quadro a quadro.
+   As animações usam translate/rotate/scale (propriedades próprias) para não brigar com o
+   transform que o cursor do iPad aplica nos blocos. */
 
 #banner {
     width: 50%;
@@ -17,20 +19,14 @@
     z-index: 2;
 }
 
-/* Flutuando (pedido de 04/12: "dançando não, flutuando") */
+/* Flutuando (pedido de 04/12: "dançando não, flutuando").
+   z-index 2: os ícones de trás ficam em 1 e os da frente em 3. */
 .float {
     position: relative;
+    z-index: 2;
     width: 100%;
     height: 100%;
     animation: float 7s ease-in-out infinite;
-}
-
-/* Camada da lâmpada: mesmo tamanho e mesma flutuação do personagem, por cima da órbita */
-.float-top {
-    position: absolute;
-    inset: 0px;
-    z-index: 5;
-    pointer-events: none;
 }
 
 .float img {
@@ -54,151 +50,43 @@
     right: 56.5%;
 }
 
-/* ---------- Lâmpada ---------- */
-.lamp {
-    position: absolute;
-    left: 33%;   /* sobre a cabeça, para onde o personagem está olhando, por dentro da órbita */
-    top: 2%;
-    width: 12.5%;
-    pointer-events: auto;
-    aspect-ratio: 104 / 128;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background: none;
-    cursor: pointer;
-    animation: lamp-bob 3.4s ease-in-out infinite;
-}
-
-.lamp svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
-
-@keyframes lamp-bob {
-    0%, 100% { translate: 0px 0px; rotate: -4deg; }
-    50%      { translate: 0px -7px; rotate: 4deg; }
-}
-
-.lamp-glass {
-    fill: rgba(255, 255, 255, 0.92);
-    stroke: #1E2026;
-    stroke-width: 2.5;
-    transition: fill .35s ease, stroke .35s ease;
-}
-
-.lamp-filament {
-    fill: none;
-    stroke: #8A8F99;
-    stroke-width: 2.2;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-}
-
-.lamp-base {
-    fill: #A7ADB8;
-    stroke: #1E2026;
-    stroke-width: 1.5;
-}
-
-.lamp-tip {
-    fill: #1E2026;
-}
-
-.lamp-halo,
-.lamp-rays {
-    opacity: 0;
-    transition: opacity .4s ease;
-}
-
-.lamp-rays {
-    stroke: #FFD23F;
-    stroke-width: 3.5;
-}
-
-.lamp:hover .lamp-glass {
-    fill: #FFF6C8;
-}
-
-.lamp.on .lamp-glass {
-    fill: #FFE680;
-    stroke: #FFB800;
-    filter: drop-shadow(0px 0px 6px #FFD23F);
-}
-
-.lamp.on .lamp-filament {
-    stroke: #FF8A00;
-}
-
-.lamp.on .lamp-base {
-    stroke: #6B7280;
-}
-
-.lamp.on .lamp-tip {
-    fill: #6B7280;
-}
-
-.lamp.on .lamp-halo {
-    opacity: 1;
-    animation: halo-pulse 2.8s ease-in-out infinite;
-    transform-origin: 32px 30px;
-}
-
-.lamp.on .lamp-rays {
-    opacity: 1;
-}
-
-@keyframes halo-pulse {
-    0%, 100% { scale: 1; opacity: 1; }
-    50%      { scale: 1.12; opacity: 0.75; }
-}
-
-/* ---------- Órbita das tecnologias ---------- */
+/* ---------- Órbita das tecnologias ----------
+   .orbit e .orbit-track não criam camada própria (sem z-index nem transform), para que cada
+   ícone possa ficar atrás (z 1) ou na frente (z 3) do personagem. */
 .orbit {
     position: absolute;
     inset: 0;
-    z-index: 4;
     pointer-events: none;
-}
-
-.orbit-ring {
-    position: absolute;
-    inset: 3%;
-    border: 2px dashed color-mix(in srgb, var(--color-primary-2) 22%, transparent);
-    border-radius: 50%;
 }
 
 .orbit-track {
     list-style: none;
     position: absolute;
     inset: 0;
-    animation: orbit-spin 90s linear infinite;
 }
 
+/* Centro da elipse, na altura da cintura; o deslocamento vem do JS */
 .orbit-item {
     position: absolute;
+    left: 50%;
+    top: 56%;
     width: 0px;
     height: 0px;
+    z-index: 3;
+    will-change: transform, opacity;
 }
 
-/* Gira ao contrário da órbita: o ícone fica sempre de pé */
+/* O ícone aceso (mouse ou teclado) vem para a frente de tudo, com a descrição */
+.orbit-item.active {
+    z-index: 4 !important;
+    opacity: 1 !important;
+}
+
 .orbit-upright {
     position: absolute;
     left: 0px;
     top: 0px;
     translate: -50% -50%;
-    animation: orbit-spin 90s linear infinite reverse;
-}
-
-@keyframes orbit-spin {
-    to { rotate: 360deg; }
-}
-
-.orbit.paused .orbit-track,
-.orbit.paused .orbit-upright {
-    animation-play-state: paused;
 }
 
 .orbit-btn {
@@ -280,11 +168,7 @@
 }
 
 /* ---------- "Reduzir movimento": tudo parado no lugar ---------- */
-.reduce-motion .float,
-.reduce-motion .lamp,
-.reduce-motion .lamp.on .lamp-halo,
-.reduce-motion .orbit-track,
-.reduce-motion .orbit-upright {
+.reduce-motion .float {
     animation: none;
 }
 

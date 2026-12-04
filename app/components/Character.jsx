@@ -1,12 +1,8 @@
 import { useLang } from '../i18n/LangContext.jsx';
-import { Lamp } from './Lamp.jsx';
 import { TechOrbit } from './TechOrbit.jsx';
 
-// Personagem do Início (ilustração atual), flutuando, com a lâmpada sobre a cabeça e as
-// tecnologias em órbita. Só aparece em telas largas; no celular as tecnologias viram grade.
-//
-// Camadas: personagem → órbita → lâmpada. A lâmpada fica numa camada própria por cima dos ícones
-// (senão eles passariam na frente dela), com a mesma flutuação do personagem, em sincronia.
+// Personagem do Início (ilustração atual), flutuando, com as tecnologias em órbita à volta dele
+// (passam por trás e pela frente). Só aparece em telas largas; no celular as tecnologias viram grade.
 export function Character() {
     const { t } = useLang();
 
@@ -18,9 +14,6 @@ export function Character() {
                          data-cursor="block" data-cursor-style="radius: 32px" />
                 </div>
                 <TechOrbit />
-                <div className="float float-top">
-                    <Lamp />
-                </div>
             </div>
             <div className="shape" />
         </div>

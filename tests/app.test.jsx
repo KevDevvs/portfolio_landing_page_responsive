@@ -33,7 +33,7 @@ describe('site', () => {
         expect(name.querySelector('.ghost')).not.toBeNull();
         act(() => { vi.advanceTimersByTime(5000); });
         expect(name.querySelector('.ghost')).toBeNull();
-        expect(name.textContent).toBe('Keven Silva');
+        expect(name.textContent).toBe('Keven Silva.');
         expect(document.getElementById('cta').classList.contains('typing')).toBe(false);
         vi.useRealTimers();
     });
@@ -52,18 +52,14 @@ describe('site', () => {
         expect(screen.getByRole('link', { name: /Baixar CV/ }).getAttribute('href')).toBe('src/files/keven-silva-cv.pdf');
     });
 
-    it('troca o tema pelo botão e pela lâmpada', () => {
+    it('troca o tema pelo botão', () => {
         root.setAttribute('data-theme', 'light');
         renderWithProviders(<App />);
         fireEvent.click(screen.getByRole('button', { name: 'Modo escuro' }));
         expect(root.getAttribute('data-theme')).toBe('dark');
         expect(localStorage.getItem('kevdev-theme')).toBe('dark');
-
-        const lamp = screen.getByRole('button', { name: /Apagar a lâmpada/ });
-        expect(lamp.classList.contains('on')).toBe(true);
-        fireEvent.click(lamp);
+        fireEvent.click(screen.getByRole('button', { name: 'Modo claro' }));
         expect(root.getAttribute('data-theme')).toBe('light');
-        expect(screen.getByRole('button', { name: /Acender a lâmpada/ }).classList.contains('on')).toBe(false);
     });
 
     it('as abas trocam os projetos (clique e setas do teclado)', () => {

@@ -68,23 +68,30 @@
     color: #808080;
 }
 
-/* "PMO e gestão de produto": texto normal que vira fluxograma ao passar o mouse.
-   PMO vira o bloco de início (arredondado), o "e" dá lugar a uma seta e
-   gestão de produto vira o bloco de processo. */
+/* "PMO e gestão de produto": um bloco só; ao passar o mouse ele se divide em dois blocos de
+   fluxograma (PMO vira o bloco de início, arredondado) e o "e" dá lugar a uma seta, com um
+   pontinho correndo de um bloco para o outro. */
 #cta .flow {
     display: inline-flex;
     align-items: center;
     vertical-align: baseline;
-    border-radius: 8px;      /* forma do cursor ao envolver o trecho */
+    padding: 0px 10px;
+    border: 2px solid var(--color-primary-2);
+    border-radius: 8px;
+    background-color: var(--color-primary-6);
+    color: var(--color-primary-2);
+    box-shadow: 0px 2px 8px var(--shadow);
+    line-height: 1.5;
     white-space: nowrap;
+    transition: padding .3s ease, border-color .3s ease, background-color .3s ease, box-shadow .3s ease;
 }
 
 #cta .flow-node {
     border: 2px solid transparent;
     border-radius: 6px;
     padding: 0px;
-    line-height: 1.5;
-    transition: padding .3s ease, border-color .3s ease, background-color .3s ease, color .3s ease, box-shadow .3s ease;
+    margin: 0px -2px;   /* a borda invisível não abre espaço dentro do bloco único */
+    transition: padding .3s ease, margin .3s ease, border-color .3s ease, background-color .3s ease, box-shadow .3s ease;
 }
 
 #cta .flow-e {
@@ -99,28 +106,58 @@
     position: relative;
     display: inline-block;
     width: 0px;
-    height: 2px;
+    height: 3px;
     margin: 0px;
+    border-radius: 2px;
     background-color: var(--color-primary-2);
     opacity: 0;
-    transition: width .3s ease .1s, margin .3s ease .1s, opacity .2s ease .1s;
+    transition: width .35s ease .1s, margin .35s ease .1s, opacity .2s ease .1s;
 }
 
+/* Ponta da seta */
 #cta .flow-arrow::after {
     content: "";
     position: absolute;
-    right: -7px;
-    top: -4px;
-    border-top: 5px solid transparent;
-    border-bottom: 5px solid transparent;
-    border-left: 8px solid var(--color-primary-2);
+    right: -10px;
+    top: -6px;
+    border-top: 7.5px solid transparent;
+    border-bottom: 7.5px solid transparent;
+    border-left: 12px solid var(--color-primary-2);
+}
+
+/* Pontinho que corre pela seta */
+#cta .flow-arrow::before {
+    content: "";
+    position: absolute;
+    top: -2.5px;
+    left: 0px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--neon);
+    box-shadow: 0px 0px 6px 1px var(--neon);
+    opacity: 0;
+}
+
+@keyframes flow-dot {
+    0%   { left: -2px; opacity: 0; }
+    20%  { opacity: 1; }
+    80%  { opacity: 1; }
+    100% { left: calc(100% - 4px); opacity: 0; }
 }
 
 /* Estado "fluxograma": no hover (mouse) ou, no celular, assim que a digitação termina. */
 @media (hover: hover) {
+    #cta .flow:hover {
+        padding: 0px;
+        border-color: transparent;
+        background-color: transparent;
+        box-shadow: none;
+    }
+
     #cta .flow:hover .flow-node {
+        margin: 0px;
         padding: 0px 10px;
-        color: var(--color-primary-2);
         border-color: var(--color-primary-2);
         background-color: var(--color-primary-6);
         box-shadow: 0px 2px 8px var(--shadow);
@@ -136,16 +173,27 @@
     }
 
     #cta .flow:hover .flow-arrow {
-        width: 26px;
-        margin: 0px 9px 0px 3px;
+        width: 38px;
+        margin: 0px 16px 0px 6px;
         opacity: 1;
+    }
+
+    #cta .flow:hover .flow-arrow::before {
+        animation: flow-dot 1.4s ease-in-out .45s infinite;
     }
 }
 
 @media (hover: none) {
+    #cta:not(.typing) .flow {
+        padding: 0px;
+        border-color: transparent;
+        background-color: transparent;
+        box-shadow: none;
+    }
+
     #cta:not(.typing) .flow .flow-node {
+        margin: 0px;
         padding: 0px 10px;
-        color: var(--color-primary-2);
         border-color: var(--color-primary-2);
         background-color: var(--color-primary-6);
     }
@@ -160,10 +208,18 @@
     }
 
     #cta:not(.typing) .flow .flow-arrow {
-        width: 26px;
-        margin: 0px 9px 0px 3px;
+        width: 32px;
+        margin: 0px 14px 0px 5px;
         opacity: 1;
     }
+
+    #cta:not(.typing) .flow .flow-arrow::before {
+        animation: flow-dot 1.4s ease-in-out infinite;
+    }
+}
+
+.reduce-motion #cta .flow-arrow::before {
+    animation: none !important;
 }
 
 /* Cursor piscando da digitação */

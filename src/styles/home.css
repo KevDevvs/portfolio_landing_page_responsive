@@ -4,11 +4,11 @@
     position: relative;
     align-items: center;
     padding-top: 0%;
-    
 }
 
 #cta {
     width: 50%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 28px;
@@ -18,9 +18,14 @@
 #cta .title {
     font-size: 4rem;
     color: var(--color-primary-3);
+    line-height: 1.2;
 }
 
 #cta .title span {
+    display: block;
+}
+
+#cta .title .name {
     color: var(--color-primary-2);
 }
 
@@ -29,7 +34,6 @@
 }
 
 #cta .description b {
-    font-size: 1.rem;
     color: var(--color-primary-2);
 }
 
@@ -40,47 +44,64 @@
     flex-direction: column;
 }
 
-#cta_buttons a {
-    text-decoration: none;
+.contact-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 10px 56px;
+    background-color: var(--color-primary-6);
     color: var(--color-primary-3);
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 5px;
+    box-shadow: 0px 0px 12px 4px var(--shadow);
     transition: box-shadow 0.2s ease;
 }
 
-#cta_buttons a:hover {
-    box-shadow: 0px 0px 12px 10px rgba(0, 0, 0, 0.1);
+.contact-button:hover {
+    box-shadow: 0px 0px 12px 10px var(--shadow);
 }
 
-#phone_button {
+.contact-icon {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 48px;
     display: flex;
-    gap: 20px;
     align-items: center;
-    background-color: var(--color-primary-6);
-    padding: 10px 30%;
-    font-weight: 500;
-    box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.1);
-    border-radius: 5px;
     justify-content: center;
+    color: var(--color-primary-2);
+    border-right: 1px solid var(--shadow);
+}
+
+.contact-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
-    
 }
 
-#logos {
-    border-color: var(--color-primary-2);
-    background-color: var(--color-primary-6);
+.copy-btn {
     position: absolute;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    left: 0px;
-    width: 15%;
-    height: 45px;
-    border-radius: 5px 0px 0px 5px;
-}
-
-#copy_logo {
-    position: absolute;
-    right: 20px;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-primary-3);
     font-size: 15px;
+    cursor: pointer;
+}
+
+.copy-btn:hover,
+.copy-btn.copied {
+    color: var(--color-primary-2);
 }
 
 #home .social-media-buttons {
@@ -99,14 +120,13 @@
 
 #banner img {
     width: 90%;
-    align-items: center;
-    justify-content: center;
+    height: auto;
     display: flex;
     z-index: 3;
 }
 
 #banner .shape {
-    background-color: var(--color-primary-3);
+    background-color: var(--color-block);
     width: 33%;
     height: 78%;
     position: absolute;
@@ -116,7 +136,7 @@
 }
 
 @media screen and (max-width: 1170px) {
-    #home{
+    #home {
         height: 100%;
         padding-top: 0px;
     }
@@ -134,8 +154,21 @@
     }
 }
 
-@media screen and (max-width: 450px) {
-    #phone_button {
-        display: none;
+@media screen and (max-width: 600px) {
+    #home {
+        padding: 28px 16px;
+    }
+
+    #cta .title {
+        font-size: 2.6rem;
+    }
+
+    #cta .description {
+        font-size: 1.05rem;
+    }
+
+    .contact-button {
+        padding: 10px 46px 10px 52px;
+        font-size: 0.95rem;
     }
 }

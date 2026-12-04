@@ -5,6 +5,11 @@ header {
     top: 0;
     background-color: var(--color-primary-1);
     z-index: 4;
+    transition: box-shadow .2s ease, background-color .2s ease;
+}
+
+header.scrolled {
+    box-shadow: 5px 1px 5px var(--shadow);
 }
 
 #navbar {
@@ -17,8 +22,9 @@ header {
 #nav_logo {
     font-size: 30px;
     color: var(--color-primary-2);
+    text-decoration: none;
+    white-space: nowrap;
 }
-
 
 #nav_list {
     display: flex;
@@ -39,6 +45,34 @@ header {
     border-bottom: 3px solid var(--color-primary-2);
 }
 
+#nav_tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tool-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 38px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--color-primary-6);
+    color: var(--color-primary-3);
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0px 0px 8px 2px var(--shadow);
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+.tool-btn:hover {
+    background-color: var(--color-primary-5);
+}
+
 #mobile_btn {
     display: none;
 }
@@ -48,17 +82,18 @@ header {
 }
 
 @media screen and (max-width: 1170px) {
-    #nav_list,
-    #navbar .btn-default {
+    #nav_list {
         display: none;
     }
 
-    #mobile_btn{
+    #mobile_btn {
         display: block;
         border: none;
         background-color: transparent;
+        color: var(--color-primary-3);
         font-size: 1.5rem;
         cursor: pointer;
+        margin-left: 4px;
     }
 
     #mobile_menu.active {
@@ -77,5 +112,15 @@ header {
     #mobile_nav_list .nav-item {
         list-style: none;
         text-align: center;
+    }
+}
+
+@media screen and (max-width: 450px) {
+    header {
+        padding: 20px 16px;
+    }
+
+    #nav_logo {
+        font-size: 24px;
     }
 }

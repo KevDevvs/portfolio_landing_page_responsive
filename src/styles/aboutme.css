@@ -5,11 +5,11 @@
     justify-content: center;
     gap: 48px;
     width: 100%;
-
 }
 
 #aboutme_image {
     width: 30%;
+    height: auto;
     border-radius: 100%;
 }
 
@@ -17,8 +17,8 @@
     font-size: 2rem;
 }
 
-#aboutme .content {
-    width: 50%;
+.aboutme_content {
+    width: 60%;
 }
 
 #textofmes {
@@ -35,24 +35,26 @@
     align-items: center;
     gap: 20px;
     background-color: var(--color-primary-6);
-    padding: 12px;
+    padding: 20px;
     border-radius: 12px;
-    box-shadow: 0px 0px 12px 4px rgba(0 , 0, 0, 0.1);
+    box-shadow: 0px 0px 12px 4px var(--shadow);
 }
 
+.textofme-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
 
-.textofme-content p{
+.textofme-content #myname {
     display: flex;
     justify-content: space-between;
-}
-
-.textofme-content p span{
-    color: var(--color-primary-2);
-}
-
-.textofme-content #myname{
     color: var(--color-primary-3);
     font-weight: 600;
+}
+
+.textofme-content #myname span {
+    color: var(--color-primary-2);
 }
 
 #textofmes a {
@@ -61,30 +63,37 @@
     display: flex;
     gap: 10px;
     align-items: center;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
+}
+
+[data-theme="dark"] #textofmes a.btn-default {
+    color: #ffffff;
 }
 
 .textofme-avatar {
     display: none;
 }
 
-
 @media screen and (max-width: 1170px) {
     #aboutme {
         flex-direction: column;
     }
 
-    #aboutme .section-subtitle{
+    #aboutme .section-subtitle {
         text-align: center;
-        font-size: 2.5rem;
+        font-size: 2rem;
+    }
+
+    #aboutme .section-title {
+        text-align: center;
     }
 
     #aboutme_image {
         display: none;
     }
 
-    #aboutme_content{
-        width: 70%;
+    .aboutme_content {
+        width: 80%;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -97,26 +106,22 @@
         border-radius: 100%;
         object-fit: cover;
     }
-
-    
 }
 
 @media screen and (max-width: 600px) {
-    
-    #aboutme .section-subtitle{
-        font-size: 1rem;
-        text-align: center;
+    #aboutme {
+        padding: 28px 16px;
     }
 
-    #aboutme_content{
+    #aboutme .section-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .aboutme_content {
         width: 100%;
     }
 
     .textofme {
         flex-direction: column;
-    }
-
-    #aboutme .section-title{
-        text-align: center;
     }
 }

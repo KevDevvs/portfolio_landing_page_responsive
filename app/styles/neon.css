@@ -1,0 +1,57 @@
+/* Neon do modo escuro: brilho só nos títulos e destaques (o texto corrido fica normal, para não
+   perder a leitura), com uma piscada leve quando o elemento aparece na tela, quando a janela de
+   um projeto abre e quando o tema vira escuro. Com "reduzir movimento", o brilho fica sem piscar. */
+
+[data-theme="dark"] .neon {
+    text-shadow:
+        0px 0px 2px rgba(255, 255, 255, 0.35),
+        0px 0px 8px rgba(143, 176, 255, 0.85),
+        0px 0px 18px rgba(91, 140, 245, 0.6),
+        0px 0px 36px rgba(91, 140, 245, 0.35);
+}
+
+/* Nome com degradê: o brilho vem de um filtro (text-shadow sujaria o degradê) */
+[data-theme="dark"] #cta .name-text {
+    filter: drop-shadow(0px 0px 6px rgba(91, 140, 245, 0.55)) drop-shadow(0px 0px 16px rgba(91, 140, 245, 0.3));
+}
+
+/* <Fullstack developer /> acende em verde-água, como num editor */
+[data-theme="dark"] #cta .neon-chip {
+    text-shadow: 0px 0px 6px rgba(78, 201, 176, 0.75), 0px 0px 14px rgba(78, 201, 176, 0.4);
+    box-shadow: 0px 0px 10px rgba(78, 201, 176, 0.3), inset 0px 0px 6px rgba(78, 201, 176, 0.15);
+}
+
+/* Bordas do fluxograma acendem no hover (e as etapas na janela do projeto) */
+[data-theme="dark"] .flow-step,
+[data-theme="dark"] #cta .flow:hover .flow-node {
+    box-shadow: 0px 0px 10px rgba(91, 140, 245, 0.45), inset 0px 0px 6px rgba(91, 140, 245, 0.15);
+}
+
+[data-theme="dark"] .nav-item.active a {
+    text-shadow: 0px 0px 10px rgba(143, 176, 255, 0.6);
+}
+
+/* Piscada ao "ligar" */
+[data-theme="dark"] [data-shown] .neon,
+[data-theme="dark"] [data-shown] .name-text,
+[data-theme="dark"] [data-shown] .neon-chip,
+[data-theme="dark"] .project-modal .neon {
+    animation: neon-on 1.3s ease-out 1 both;
+}
+
+@keyframes neon-on {
+    0%   { opacity: 0.35; }
+    6%   { opacity: 1; }
+    10%  { opacity: 0.45; }
+    16%  { opacity: 1; }
+    22%  { opacity: 0.7; }
+    30%  { opacity: 1; }
+    100% { opacity: 1; }
+}
+
+.reduce-motion [data-shown] .neon,
+.reduce-motion [data-shown] .name-text,
+.reduce-motion [data-shown] .neon-chip,
+.reduce-motion .project-modal .neon {
+    animation: none;
+}

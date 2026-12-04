@@ -1,0 +1,398 @@
+#projects {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+#projects .section-head {
+    text-align: center;
+}
+
+#container {
+    padding: 20px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+/* ---------- Abas ---------- */
+.tab-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.tab-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0px;
+    border: none;
+    color: var(--color-primary-3);
+    background-color: var(--color-primary-1);
+    border-radius: 8px 8px 0px 0px;
+    padding: 12px 8px;
+    min-height: 52px;
+    cursor: pointer;
+    transition: background-color .3s ease, gap .35s ease;
+    font-weight: 550;
+    font-size: 1.2rem;
+}
+
+.tab-btn i {
+    color: var(--color-primary-2);
+    font-size: 1.3rem;
+}
+
+/* Aba só com o ícone; o nome aparece na aba ativa e ao passar o mouse.
+   O nome continua no código, então leitores de tela sempre o leem. */
+.tab-btn span {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width .35s ease, opacity .25s ease;
+}
+
+.tab-btn.active,
+.tab-btn:focus-visible {
+    gap: 10px;
+}
+
+.tab-btn.active span,
+.tab-btn:focus-visible span {
+    max-width: 16em;
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .tab-btn:hover {
+        gap: 10px;
+    }
+
+    .tab-btn:hover span {
+        max-width: 16em;
+        opacity: 1;
+    }
+}
+
+.tab-btn.active {
+    color: var(--color-primary-3);
+    background-color: var(--color-primary-6);
+}
+
+.tab-btn:hover {
+    background-color: var(--color-primary-5);
+}
+
+.tab-panel {
+    width: 100%;
+    padding: 24px 28px 28px;
+    background-color: var(--color-primary-6);
+    border-radius: 0px 0px 8px 8px;
+}
+
+/* ---------- Carrossel (Embla) ---------- */
+.carousel-viewport {
+    overflow: hidden;
+    padding: 6px 0px;
+}
+
+.carousel-container {
+    display: flex;
+    touch-action: pan-y pinch-zoom;
+    margin-left: -28px;
+}
+
+.carousel-slide {
+    flex: 0 0 50%;
+    min-width: 0;
+    padding: 12px 0px 16px 28px;
+}
+
+.carousel-slide-inner {
+    height: 100%;
+}
+
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.carousel-arrow {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--color-primary-1);
+    color: var(--color-primary-2);
+    box-shadow: 0px 0px 8px 2px var(--shadow);
+    cursor: pointer;
+    transition: background-color .2s ease, opacity .2s ease;
+}
+
+.carousel-arrow:hover:not(:disabled) {
+    background-color: var(--color-primary-5);
+    color: var(--color-primary-3);
+}
+
+.carousel-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.carousel-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border: none;
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--color-primary-2) 25%, transparent);
+    cursor: pointer;
+    transition: width .3s ease, background-color .3s ease;
+}
+
+.carousel-dot.active {
+    width: 28px;
+    background-color: var(--color-primary-2);
+}
+
+/* ---------- Card ---------- */
+.dish {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    border-radius: 20px;
+    gap: 16px;
+    padding: 20px;
+    background-color: var(--color-primary-6);
+    box-shadow: 0px 0px 8px 4px var(--shadow);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow .25s ease, translate .25s ease;
+}
+
+@media (hover: hover) {
+    .dish:hover {
+        translate: 0px -4px;
+        box-shadow: 0px 6px 18px 6px var(--shadow);
+    }
+}
+
+.dish-media {
+    width: 100%;
+    aspect-ratio: 16 / 7;   /* mais baixa no card, para o carrossel caber na tela */
+    border-radius: 12px;
+}
+
+.dish-image {
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+
+.dish-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: var(--color-on-accent);
+    background: linear-gradient(135deg, var(--color-cover-1), var(--color-cover-2));
+}
+
+[data-theme="dark"] .dish-cover {
+    color: #E8EAF0;
+}
+
+.dish-title {
+    padding: 0 12px;
+}
+
+.dish-heart {
+    position: absolute;
+    background-color: var(--color-primary-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.563rem;
+    color: var(--color-on-accent);
+    width: 70px;
+    height: 70px;
+    right: -10px;
+    top: -10px;
+    border-radius: 0px 37.5px 0px 42.5px;
+    z-index: 1;
+}
+
+.dish-here {
+    position: absolute;
+    background-color: var(--color-primary-2);
+    display: block;
+    color: var(--color-on-accent);
+    font-size: 1.0rem;
+    top: -5px;
+    right: 50px;
+    border-radius: 20px 0px 0px 20px;
+    padding: 10px 13px;
+    z-index: 1;
+}
+
+.dish-description {
+    color: var(--color-muted);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    flex-grow: 1;
+}
+
+.dish-description strong {
+    display: block;
+    color: var(--color-primary-2);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    background-color: var(--color-primary-1);
+    color: var(--color-primary-2);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.read-more:hover {
+    background-color: var(--color-primary-5);
+    color: var(--color-primary-3);
+}
+
+.read-more i {
+    font-size: 0.8rem;
+}
+
+/* Métrica do card (ex.: horas economizadas) */
+.metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary-2);
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-label {
+    font-size: 0.85rem;
+    color: var(--color-primary-7);
+}
+
+/* Tecnologias e links (na janela de detalhes) */
+.dish-tecs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.dish-tecs img {
+    width: 36px;
+    height: 36px;
+    transition: scale .2s ease;
+}
+
+.dish-tecs img:hover {
+    scale: 1.1;
+}
+
+.dish-tecs-text {
+    color: var(--color-primary-7);
+    font-size: 0.9rem;
+}
+
+.dish-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-primary-2);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.dish-link:hover {
+    text-decoration: underline;
+}
+
+.reduce-motion .tab-btn,
+.reduce-motion .tab-btn span,
+.reduce-motion .dish,
+.reduce-motion .carousel-dot {
+    transition: none;
+}
+
+@media screen and (max-width: 1170px) {
+    .tab-btn {
+        font-size: 1rem;
+    }
+}
+
+@media screen and (max-width: 760px) {
+    #projects {
+        padding: 28px 16px;
+    }
+
+    #projects .section-subtitle {
+        font-size: 1.3rem;
+    }
+
+    #container {
+        padding: 1px;
+    }
+
+    .tab-btn {
+        flex-direction: column;
+        font-size: 0.85rem;
+        padding: 10px 4px;
+    }
+
+    .tab-btn.active {
+        gap: 4px;
+    }
+
+    .tab-panel {
+        padding: 16px 12px 20px;
+    }
+
+    .carousel-container {
+        margin-left: -16px;
+    }
+
+    .carousel-slide {
+        flex: 0 0 100%;
+        padding-left: 16px;
+    }
+}

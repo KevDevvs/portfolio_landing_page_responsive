@@ -1,0 +1,349 @@
+/* Personagem do Início: flutuando, lâmpada sobre a cabeça (acende no modo escuro) e
+   tecnologias em órbita. As animações usam translate/rotate/scale (propriedades próprias)
+   para não brigar com o transform que o cursor do iPad aplica nos blocos. */
+
+#banner {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+.stage {
+    position: relative;
+    width: 90%;
+    aspect-ratio: 1;
+    z-index: 2;
+}
+
+/* Flutuando (pedido de 04/12: "dançando não, flutuando") */
+.float {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    animation: float 7s ease-in-out infinite;
+}
+
+/* Camada da lâmpada: mesmo tamanho e mesma flutuação do personagem, por cima da órbita */
+.float-top {
+    position: absolute;
+    inset: 0px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.float img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@keyframes float {
+    0%, 100% { translate: 0px 0px; rotate: -1deg; }
+    50%      { translate: 0px -16px; rotate: 1.2deg; }
+}
+
+#banner .shape {
+    background-color: var(--color-block);
+    width: 33%;
+    height: 78%;
+    position: absolute;
+    border-radius: 5% 50% 25% 20%;
+    z-index: 1;
+    right: 56.5%;
+}
+
+/* ---------- Lâmpada ---------- */
+.lamp {
+    position: absolute;
+    left: 33%;   /* sobre a cabeça, para onde o personagem está olhando, por dentro da órbita */
+    top: 2%;
+    width: 12.5%;
+    pointer-events: auto;
+    aspect-ratio: 104 / 128;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    animation: lamp-bob 3.4s ease-in-out infinite;
+}
+
+.lamp svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+@keyframes lamp-bob {
+    0%, 100% { translate: 0px 0px; rotate: -4deg; }
+    50%      { translate: 0px -7px; rotate: 4deg; }
+}
+
+.lamp-glass {
+    fill: rgba(255, 255, 255, 0.92);
+    stroke: #1E2026;
+    stroke-width: 2.5;
+    transition: fill .35s ease, stroke .35s ease;
+}
+
+.lamp-filament {
+    fill: none;
+    stroke: #8A8F99;
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.lamp-base {
+    fill: #A7ADB8;
+    stroke: #1E2026;
+    stroke-width: 1.5;
+}
+
+.lamp-tip {
+    fill: #1E2026;
+}
+
+.lamp-halo,
+.lamp-rays {
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+.lamp-rays {
+    stroke: #FFD23F;
+    stroke-width: 3.5;
+}
+
+.lamp:hover .lamp-glass {
+    fill: #FFF6C8;
+}
+
+.lamp.on .lamp-glass {
+    fill: #FFE680;
+    stroke: #FFB800;
+    filter: drop-shadow(0px 0px 6px #FFD23F);
+}
+
+.lamp.on .lamp-filament {
+    stroke: #FF8A00;
+}
+
+.lamp.on .lamp-base {
+    stroke: #6B7280;
+}
+
+.lamp.on .lamp-tip {
+    fill: #6B7280;
+}
+
+.lamp.on .lamp-halo {
+    opacity: 1;
+    animation: halo-pulse 2.8s ease-in-out infinite;
+    transform-origin: 32px 30px;
+}
+
+.lamp.on .lamp-rays {
+    opacity: 1;
+}
+
+@keyframes halo-pulse {
+    0%, 100% { scale: 1; opacity: 1; }
+    50%      { scale: 1.12; opacity: 0.75; }
+}
+
+/* ---------- Órbita das tecnologias ---------- */
+.orbit {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.orbit-ring {
+    position: absolute;
+    inset: 3%;
+    border: 2px dashed color-mix(in srgb, var(--color-primary-2) 22%, transparent);
+    border-radius: 50%;
+}
+
+.orbit-track {
+    list-style: none;
+    position: absolute;
+    inset: 0;
+    animation: orbit-spin 90s linear infinite;
+}
+
+.orbit-item {
+    position: absolute;
+    width: 0px;
+    height: 0px;
+}
+
+/* Gira ao contrário da órbita: o ícone fica sempre de pé */
+.orbit-upright {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    translate: -50% -50%;
+    animation: orbit-spin 90s linear infinite reverse;
+}
+
+@keyframes orbit-spin {
+    to { rotate: 360deg; }
+}
+
+.orbit.paused .orbit-track,
+.orbit.paused .orbit-upright {
+    animation-play-state: paused;
+}
+
+.orbit-btn {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--color-primary-6);
+    box-shadow: 0px 0px 10px 2px var(--shadow);
+    cursor: pointer;
+    transition: box-shadow .25s ease, scale .25s ease;
+}
+
+/* No escuro, disco claro: os ícones escuros (MySQL, GitHub) continuam visíveis */
+[data-theme="dark"] .orbit-btn {
+    background-color: #E8ECF5;
+}
+
+.orbit-btn img {
+    width: 30px;
+    height: 30px;
+    pointer-events: none;
+    transition: filter .25s ease;
+}
+
+/* Aceso em neon */
+.orbit-btn.on {
+    scale: 1.15;
+    box-shadow: 0px 0px 0px 2px var(--neon), 0px 0px 14px 4px rgba(91, 140, 245, 0.7), 0px 0px 32px 10px rgba(91, 140, 245, 0.35);
+}
+
+.orbit-btn.on img {
+    filter: drop-shadow(0px 0px 6px rgba(143, 176, 255, 0.95));
+}
+
+.orbit-tip {
+    position: absolute;
+    width: 240px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background-color: var(--color-primary-6);
+    color: var(--color-primary-3);
+    box-shadow: 0px 4px 18px var(--shadow);
+    font-size: 0.85rem;
+    line-height: 1.45;
+    text-align: left;
+    pointer-events: none;
+    z-index: 5;
+}
+
+[data-theme="dark"] .orbit-tip {
+    border: 1px solid color-mix(in srgb, var(--neon) 55%, transparent);
+    box-shadow: 0px 0px 18px rgba(91, 140, 245, 0.35);
+}
+
+.orbit-tip[hidden] {
+    display: none;
+}
+
+.orbit-tip strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--color-primary-2);
+}
+
+.orbit-tip.tip-below  { top: calc(100% + 12px); }
+.orbit-tip.tip-above  { bottom: calc(100% + 12px); }
+.orbit-tip.tip-right  { left: 0px; }
+.orbit-tip.tip-left   { right: 0px; }
+.orbit-tip.tip-center { left: 50%; translate: -50% 0px; }
+
+/* ---------- Grade de tecnologias (celular, sem o personagem) ---------- */
+.tech-grid {
+    display: none;
+}
+
+/* ---------- "Reduzir movimento": tudo parado no lugar ---------- */
+.reduce-motion .float,
+.reduce-motion .lamp,
+.reduce-motion .lamp.on .lamp-halo,
+.reduce-motion .orbit-track,
+.reduce-motion .orbit-upright {
+    animation: none;
+}
+
+@media screen and (max-width: 1170px) {
+    #banner {
+        display: none;
+    }
+
+    .tech-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .tech-grid-title {
+        font-weight: 600;
+        color: var(--color-primary-2);
+    }
+
+    .tech-grid ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .tech-grid button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        width: 78px;
+        padding: 8px 4px;
+        border: none;
+        border-radius: 12px;
+        background-color: var(--color-primary-6);
+        color: var(--color-primary-3);
+        box-shadow: 0px 0px 8px 2px var(--shadow);
+        font-size: 0.72rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: box-shadow .2s ease;
+    }
+
+    .tech-grid button img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .tech-grid button.on {
+        box-shadow: 0px 0px 0px 2px var(--neon), 0px 0px 14px 4px rgba(91, 140, 245, 0.55);
+    }
+
+    .tech-grid-desc {
+        max-width: 34em;
+        min-height: 3em;
+        font-size: 0.95rem;
+        color: var(--color-muted);
+    }
+}

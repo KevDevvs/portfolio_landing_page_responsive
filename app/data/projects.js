@@ -207,6 +207,31 @@ export const projects = [
         links: [{ href: 'https://github.com/KevDevvs/notion_widgets', label: repoLabel }]
     },
     {
+        // Repositório privado (dados financeiros fora do código): card sem link.
+        id: 'controle-financeiro',
+        category: 'sistemas',
+        coverIcon: 'fa-wallet',
+        title: { pt: 'Controle Financeiro Pessoal', en: 'Personal Finance Manager' },
+        problem: {
+            pt: 'O orçamento da casa e do CNPJ ficava numa planilha que crescia todo mês, sem projeção dos próximos meses nem visão dos investimentos.',
+            en: 'The household and business budget lived in a spreadsheet that grew every month, with no forecast for the coming months and no view of investments.'
+        },
+        solution: {
+            pt: 'App para o computador com back-end em Spring Boot e front-end em React: lançamentos separados por CPF e CNPJ, compras no crédito agrupadas por fatura, recorrentes, painel com gráficos, metas de investimento, reserva de emergência medida em meses de custo e o Fator R do Simples Nacional.',
+            en: 'A desktop app with a Spring Boot back-end and a React front-end: entries split between personal and business, credit card purchases grouped by statement, recurring entries, a dashboard with charts, investment goals, an emergency fund measured in months of expenses and the Simples Nacional "Fator R".'
+        },
+        result: {
+            pt: 'Substituiu a planilha no dia a dia. Projeto em andamento, que também uso para aprender Java.',
+            en: 'It replaced the spreadsheet in my daily routine. An ongoing project that I also use to learn Java.'
+        },
+        steps: {
+            pt: ['Lançamento no CPF ou no CNPJ, à vista ou no crédito', 'A API em Spring Boot grava no PostgreSQL', 'Painel com gráficos, faturas e projeção', 'Metas, reserva de emergência e Fator R'],
+            en: ['Entry, personal or business, cash or credit', 'The Spring Boot API stores it in PostgreSQL', 'Dashboard with charts, statements and forecast', 'Goals, emergency fund and Fator R']
+        },
+        techs: ['java', 'spring', 'react', 'postgresql'],
+        techText: 'Java · Spring Boot · React · Vite · PostgreSQL'
+    },
+    {
         id: 'portfolio-kevdev',
         category: 'sistemas',
         here: true,

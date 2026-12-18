@@ -89,7 +89,9 @@ export const techs = {
     photoshop: { name: 'Photoshop', icon: icon('photoshop') },
     notion: { name: 'Notion', icon: icon('notion') },
     markdown: { name: 'Markdown', icon: icon('markdown') },
-    vitejs: { name: 'Vite', icon: icon('vitejs') }
+    vitejs: { name: 'Vite', icon: icon('vitejs') },
+    spring: { name: 'Spring Boot', icon: icon('spring') },
+    postgresql: { name: 'PostgreSQL', icon: icon('postgresql') }
 };
 
 // Ordem da órbita em volta do personagem (e da grade no celular).

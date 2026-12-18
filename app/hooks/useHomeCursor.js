@@ -8,7 +8,8 @@ import { finePointer, reduceMotion } from '../lib/prefs.js';
 // - Liga quando o mouse está sobre a seção Início (ou sobre o topo enquanto o Início está na
 //   tela) e desliga fora dela, devolvendo o cursor normal.
 // - A bolinha vira barra sobre texto e "abraça" os elementos com data-cursor="block"
-//   (nome, Fullstack developer, PMO → gestão de produto, personagem, lâmpada, ícones da órbita, botões).
+//   (nome, Fullstack developer, PMO → gestão de produto, ícones da órbita, botões). O personagem
+//   saiu da lista em 18/12/2026: a caixa dele atrapalhava os ícones da órbita.
 // - Só com mouse ou trackpad; no celular fica o toque normal.
 // - Com "reduzir movimento" continua ligado, só sem "puxar" o elemento em direção ao cursor.
 export function useHomeCursor() {

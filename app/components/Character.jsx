@@ -11,8 +11,9 @@ export function Character() {
         <div id="banner">
             <div className="stage">
                 <div className="float">
-                    {/* O bloco do cursor fica no conjunto imagem + olhos, para os dois se moverem juntos */}
-                    <div className="character" data-cursor="block" data-cursor-style="radius: 32px">
+                    {/* Sem data-cursor="block" (pedido de 18/12/2026): o cursor do iPad envolvia a caixa
+                        inteira do personagem e atrapalhava os ícones da órbita que passam por cima dele. */}
+                    <div className="character">
                         <img src="src/images/young-mystic.webp" alt={t('character_alt')} width="900" height="900" />
                         <CharacterEyes />
                     </div>

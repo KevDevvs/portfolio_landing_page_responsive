@@ -221,12 +221,15 @@
         color: var(--color-primary-2);
     }
 
+    /* No máximo 5 por linha (10 tecnologias = 2 × 5), para não sobrar um ícone sozinho
+       embaixo no tablet. No celular cabem 4 por linha. */
     .tech-grid ul {
         list-style: none;
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         gap: 10px;
+        max-width: calc(5 * 78px + 4 * 10px);
     }
 
     .tech-grid button {

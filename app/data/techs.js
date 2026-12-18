@@ -12,6 +12,14 @@ export const techs = {
             en: 'RPA and automations: HR bots, document extraction and API integrations.'
         }
     },
+    java: {
+        name: 'Java',
+        icon: icon('java'),
+        desc: {
+            pt: 'Back-end com Spring Boot: APIs REST e banco PostgreSQL, num projeto pessoal em andamento.',
+            en: 'Back-end with Spring Boot: REST APIs and a PostgreSQL database, in an ongoing personal project.'
+        }
+    },
     javascript: {
         name: 'JavaScript',
         icon: icon('javascript'),
@@ -85,4 +93,4 @@ export const techs = {
 };
 
 // Ordem da órbita em volta do personagem (e da grade no celular).
-export const orbitTechs = ['python', 'javascript', 'react', 'mysql', 'php', 'html5', 'css3', 'git', 'azuredevops'];
+export const orbitTechs = ['python', 'java', 'javascript', 'react', 'mysql', 'php', 'html5', 'css3', 'git', 'azuredevops'];
